@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Shop List</title>
+    <link rel="stylesheet" href="/assets/airplane_mode/css/picnic.css">
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f7fa;
+            color: #333;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 3rem auto;
+            padding: 2rem;
+            background-color: white;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            color: #2c3e50;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 1rem 7rem;
+            font-size: 1.1rem;
+        }
+
+        .info-grid p {
+            margin: 0.5rem 0;
+            margin-left: 2cm;
+        }
+
+        .label {
+            font-weight: bold;
+            font-size: large;
+            text-align: left;
+            color: #23679f;
+            background-color: #ffffff;
+        }
+
+        .value {
+            color: #222;
+        }
+
+
+        .center-button {
+            display: block;
+            margin: 2rem auto;
+            background-color: #23679f;
+            color: white;
+            border-radius: 100px;
+            cursor: pointer;
+        }
+
+
+        dialog {
+            padding: 2rem;
+            border: none;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            font-size: 1rem;
+            text-align: center;
+        }
+
+        .dialog-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .dialog-buttons button {
+            padding: 0.5rem 1.5rem;
+            font-size: 1rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>{{ title }}</h1>
+        <div class="info-grid">
+            <p class="label">Shop Number:</p> <p class="value">{{ shop_number }}</p>
+            <p class="label">Shop Name:</p> <p class="value">{{ shop_name }}</p>
+            <p class="label">Area:</p> <p class="value">{{ area }}</p>
+            <p class="label">Airport:</p> <p class="value">{{ airport }}</p>
+            <p class="label">Shop Type:</p> <p class="value">{{ shop_type }}</p>
+            <p class="label">Status:</p> <p class="value">{{ status }}</p>
+        </div>
+
+        <!-- Apply Button -->
+        <button
+            type="button"
+            class="center-button"
+            onclick="document.getElementById('accountDialog').showModal()"
+        >
+            Apply
+        </button>
+
+        <!-- Dialog -->
+        <dialog id="accountDialog">
+            <p>Do you have an account?</p>
+            <div class="dialog-buttons">
+                <button class="no-button" onclick="window.location.href='/tenants/new'">No</button>
+                <button class="yes-button" onclick="window.location.href='/contract-application/new?shop={{name}}&airport={{airport}}&highest_proposed={{shop_highest}}'">Yes</button>
+            </div>
+        </dialog>
+    </div>
+</body>
+</html>

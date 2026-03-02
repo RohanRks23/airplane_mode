@@ -9,7 +9,7 @@
     margin-bottom: 20px;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 ">
-    
+
 	<div style="display: flex; justify-content: space-between; align-items: center;">
         <div style="font-weight: bold; font-size: 18px; color: #333;">
             {{ doc.airplane.split('-')[0] }}
@@ -22,11 +22,11 @@
         {{ doc.source_airport_code }} → {{ doc.destination_airport_code }}
     </div>
     <div style="color: #999; margin-bottom: 8px;">
-        {{ frappe.utils.format_date(doc.date_of_departure, "d MMMM, YYYY") }} | 
-		{{ doc.time_of_departure }} | 
+        {{ frappe.utils.format_date(doc.date_of_departure, "d MMMM, YYYY") }} |
+		{{ doc.time_of_departure }} |
 		{{frappe.utils.format_duration(doc.duration)}}
     </div>
-    
+
     <a href="/{{ doc.route }}" style="
         color: #007bff;
         text-decoration: none;

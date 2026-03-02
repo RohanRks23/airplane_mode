@@ -2,9 +2,21 @@ app_name = "airplane_mode"
 app_title = "Airplane"
 app_publisher = "Mr.Rohan"
 app_description = "Quick an affordable flights for all."
-app_email = "rohan@frappe.io"
+app_email = "rohanksahukar@gmail.com"
 app_license = "mit"
 
+
+scheduler_events = {
+	"monthly": ["airplane_mode.tasks.monthly_remainder"],
+	"daily": ["airplane_mode.tasks.enqueue_contract_status"],
+}
+
+fixtures = [
+	{
+		"doctype": "Shop Type",
+		"filters": [["name", "in", ["Stall", "Walk-through", "Normal"]], ["enabled", "=", 1]],
+	}
+]
 
 # Hook to include JS file before the form loads
 # app_include_js = "/assets/airplane_mode/js/airline_web.js"
@@ -255,4 +267,3 @@ app_license = "mit"
 # default_log_clearing_doctypes = {
 # 	"Logging DocType Name": 30  # days to retain logs
 # }
-

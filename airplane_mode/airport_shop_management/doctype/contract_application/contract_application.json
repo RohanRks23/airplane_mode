@@ -1,0 +1,143 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "format:{tenant_name}-{shop_name}",
+ "creation": "2025-09-16 23:59:55.009623",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "contract_details_section",
+  "tenant",
+  "tenant_name",
+  "email",
+  "shop",
+  "shop_name",
+  "airport",
+  "column_break_ezyc",
+  "contract_status",
+  "contract_duration",
+  "base_rent_amount",
+  "highest_proposed",
+  "proposal",
+  "total_revenue"
+ ],
+ "fields": [
+  {
+   "fieldname": "contract_details_section",
+   "fieldtype": "Section Break",
+   "label": "Contract Details"
+  },
+  {
+   "fieldname": "tenant",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Tenant",
+   "options": "Tenant",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "tenant.tenant_name",
+   "fieldname": "tenant_name",
+   "fieldtype": "Read Only",
+   "label": "Tenant Name"
+  },
+  {
+   "fieldname": "shop",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Shop",
+   "options": "Shops",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "shop.shop_name",
+   "fieldname": "shop_name",
+   "fieldtype": "Read Only",
+   "label": "Shop Name"
+  },
+  {
+   "fetch_from": "shop.airport",
+   "fieldname": "airport",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Airport",
+   "options": "Airport",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_ezyc",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "in Months",
+   "fieldname": "contract_duration",
+   "fieldtype": "Int",
+   "label": "Contract Duration"
+  },
+  {
+   "fieldname": "contract_status",
+   "fieldtype": "Select",
+   "label": "Contract status",
+   "options": "Draft\nApplied\nInitiated\nApproved\nRejected",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "tenant.email",
+   "fieldname": "email",
+   "fieldtype": "Data",
+   "label": "Email"
+  },
+  {
+   "description": "/Month",
+   "fetch_from": "shop.rent_amount",
+   "fieldname": "base_rent_amount",
+   "fieldtype": "Currency",
+   "label": "Base rent amount",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_revenue",
+   "fieldtype": "Currency",
+   "label": "Total Revenue",
+   "read_only": 1
+  },
+  {
+   "description": "/Month",
+   "fieldname": "proposal",
+   "fieldtype": "Currency",
+   "label": "Proposal"
+  },
+  {
+   "fieldname": "highest_proposed",
+   "fieldtype": "Currency",
+   "hidden": 1,
+   "label": "Highest Proposed"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-09-23 01:02:39.734291",
+ "modified_by": "Administrator",
+ "module": "Airport Shop Management",
+ "name": "Contract Application",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

@@ -1,0 +1,231 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "format:{tenant_name}-{shop_name}-({contract_start_date} to {contract_end_date}",
+ "creation": "2025-08-08 01:47:37.290254",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "contract_details_section",
+  "tenant",
+  "tenant_name",
+  "shop",
+  "shop_name",
+  "airport",
+  "column_break_ezyc",
+  "contract_start_date",
+  "contract_end_date",
+  "contract_duration",
+  "contract_duration_in_days",
+  "contract_ending_in_in_days",
+  "column_break_ukcp",
+  "contract_status",
+  "days_delayed",
+  "interest_rate",
+  "rent_amount",
+  "auto_renewal",
+  "paymentrenewal_details_section",
+  "payment_status",
+  "amount_to_pay_till_date",
+  "total_fee",
+  "column_break_xulo",
+  "interest_amount",
+  "amount_paid",
+  "outstanding_amount",
+  "pay_now"
+ ],
+ "fields": [
+  {
+   "fieldname": "tenant",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Tenant",
+   "options": "Tenant",
+   "reqd": 1
+  },
+  {
+   "fieldname": "shop",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Shop",
+   "options": "Shops",
+   "reqd": 1
+  },
+  {
+   "fieldname": "rent_amount",
+   "fieldtype": "Currency",
+   "label": "Rent amount"
+  },
+  {
+   "fieldname": "column_break_ezyc",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "contract_start_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Contract start date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "contract_end_date",
+   "fieldtype": "Date",
+   "label": "Contract end date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "contract_status",
+   "fieldtype": "Select",
+   "label": "Contract status",
+   "options": "Active\nExpiring Tomorrow\nExpired\nTerminated",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "auto_renewal",
+   "fieldtype": "Check",
+   "label": "Auto renewal"
+  },
+  {
+   "fieldname": "contract_details_section",
+   "fieldtype": "Section Break",
+   "label": "Contract Details"
+  },
+  {
+   "fieldname": "paymentrenewal_details_section",
+   "fieldtype": "Section Break",
+   "label": "Payment/Renewal Details"
+  },
+  {
+   "fieldname": "payment_status",
+   "fieldtype": "Select",
+   "label": "Payment Status",
+   "options": "Pending\nPaid\nUnpaid",
+   "read_only": 1
+  },
+  {
+   "fieldname": "amount_to_pay_till_date",
+   "fieldtype": "Currency",
+   "label": "Amount to pay (Till date)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_fee",
+   "fieldtype": "Currency",
+   "label": "Total Fee",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_xulo",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "amount_paid",
+   "fieldtype": "Currency",
+   "label": "Amount paid",
+   "read_only": 1
+  },
+  {
+   "fieldname": "outstanding_amount",
+   "fieldtype": "Currency",
+   "label": "Outstanding amount",
+   "read_only": 1
+  },
+  {
+   "fieldname": "pay_now",
+   "fieldtype": "Button",
+   "label": "Pay now"
+  },
+  {
+   "fieldname": "contract_duration",
+   "fieldtype": "Read Only",
+   "label": "Contract Duration",
+   "read_only": 1
+  },
+  {
+   "fieldname": "contract_duration_in_days",
+   "fieldtype": "Read Only",
+   "label": "Contract Duration (in days)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_ukcp",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "contract_ending_in_in_days",
+   "fieldtype": "Read Only",
+   "label": "Contract ending in (in days)",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "tenant.tenant_name",
+   "fieldname": "tenant_name",
+   "fieldtype": "Read Only",
+   "label": "Tenant Name"
+  },
+  {
+   "fetch_from": "shop.shop_name",
+   "fieldname": "shop_name",
+   "fieldtype": "Read Only",
+   "label": "Shop Name"
+  },
+  {
+   "fetch_from": "shop.airport",
+   "fieldname": "airport",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Airport",
+   "options": "Airport",
+   "reqd": 1
+  },
+  {
+   "description": "every 3 days",
+   "fieldname": "interest_rate",
+   "fieldtype": "Percent",
+   "label": "Interest Rate %"
+  },
+  {
+   "fieldname": "interest_amount",
+   "fieldtype": "Currency",
+   "label": "Interest Amount",
+   "read_only": 1
+  },
+  {
+   "fieldname": "days_delayed",
+   "fieldtype": "Read Only",
+   "label": "Days Delayed"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [
+  {
+   "link_doctype": "Tenant Payment History",
+   "link_fieldname": "contract"
+  }
+ ],
+ "modified": "2026-02-12 23:11:14.167152",
+ "modified_by": "Administrator",
+ "module": "Airport Shop Management",
+ "name": "Contract",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

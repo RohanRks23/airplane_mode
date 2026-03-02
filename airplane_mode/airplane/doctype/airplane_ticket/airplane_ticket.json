@@ -23,6 +23,7 @@
   "departure_time",
   "column_break_tccw",
   "duration_of_flight",
+  "gate_number",
   "add_ons_section",
   "add_ons",
   "billing_detail_section",
@@ -178,12 +179,18 @@
    "fieldname": "add_ons",
    "fieldtype": "Table",
    "options": "Airplane Ticket Add-on Item"
+  },
+  {
+   "fetch_from": "flight.gate_number",
+   "fieldname": "gate_number",
+   "fieldtype": "Data",
+   "label": "Gate Number"
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2024-12-03 13:08:53.180372",
+ "modified": "2025-09-11 22:50:26.512516",
  "modified_by": "Administrator",
  "module": "Airplane",
  "name": "Airplane Ticket",

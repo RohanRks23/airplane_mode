@@ -12,6 +12,7 @@
   "amended_from",
   "column_break_jszl",
   "status",
+  "airline",
   "section_break_lqqd",
   "source_airport",
   "source_airport_code",
@@ -252,6 +253,13 @@
    "fieldname": "gate_number",
    "fieldtype": "Data",
    "label": "Gate Number"
+  },
+  {
+   "fetch_from": "airplane.airline",
+   "fieldname": "airline",
+   "fieldtype": "Link",
+   "label": "Airline",
+   "options": "Airline"
   }
  ],
  "has_web_view": 1,
@@ -259,7 +267,7 @@
  "is_published_field": "is_published",
  "is_submittable": 1,
  "links": [],
- "modified": "2024-12-11 15:13:13.262426",
+ "modified": "2025-08-05 01:35:16.833432",
  "modified_by": "Administrator",
  "module": "Airplane",
  "name": "Airplane Flight",

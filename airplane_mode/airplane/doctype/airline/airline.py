@@ -15,5 +15,6 @@ from frappe.model.document import Document
 # 		# should be triggered on the client side)
 # 		return
 
+
 class Airline(Document):
 	pass

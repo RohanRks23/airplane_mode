@@ -37,19 +37,15 @@
 //     }
 // });
 
+frappe.ui.form.on("Airline", {
+	refresh(frm) {
+		// Get the website URL from the form field
+		let websiteUrl = frm.doc.website;
 
-
-frappe.ui.form.on('Airline', {
-    refresh(frm) {
-        // Get the website URL from the form field
-        let websiteUrl = frm.doc.website;
-
-        // Ensure the website field is not empty
-        if (websiteUrl) {
-            // Use the add_web_link function to add the web link
-            frm.add_web_link(websiteUrl, 'Visit Website');
-        }
-    }
+		// Ensure the website field is not empty
+		if (websiteUrl) {
+			// Use the add_web_link function to add the web link
+			frm.add_web_link(websiteUrl, "Visit Website");
+		}
+	},
 });
-
-

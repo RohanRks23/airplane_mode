@@ -13,6 +13,7 @@ def execute(filters=None):
 
 	return columns, data, None, chart, report_summary
 
+
 def get_columns():
 	columns = [
 		{
@@ -20,62 +21,47 @@ def get_columns():
 			"fieldname": "airline",
 			"fieldtype": "Link",
 			"options": "Airline",
-			"width": "150"
+			"width": "150",
 		},
-		{
-			"label": _("Revenue"),
-			"fieldname": "revenue",
-			"fieldtype": "Currency",
-			"width": "150"
-		},
+		{"label": _("Revenue"), "fieldname": "revenue", "fieldtype": "Currency", "width": "150"},
 	]
 
 	return columns
 
+
 def get_data():
 	data = frappe.get_all(
-		doctype="Airplane Ticket", 
-		fields=[
-			"SUM(total_amount) AS revenue", 
-			"flight.airline"
-		],
-		filters={"docstatus": 1}, 
-		group_by="airline")
-	
+		doctype="Airplane Ticket",
+		fields=["SUM(total_amount) AS revenue", "flight.airline"],
+		filters={"docstatus": 1},
+		group_by="airline",
+	)
+
 	return data
+
 
 def get_chart():
 	data = get_data()
 	chart = {
-		'data': {
-			'labels': 
-			[
-				entry['airline'] for entry in data
-			],
-			'datasets': 
-			[
-				{
-					'values': [entry['revenue'] for entry in data]
-				}
-			]
+		"data": {
+			"labels": [entry["airline"] for entry in data],
+			"datasets": [{"values": [entry["revenue"] for entry in data]}],
 		},
-		'type': 'donut'
-		}
+		"type": "donut",
+	}
 	return chart
 
+
 def get_report_summary():
-	data = frappe.get_all(doctype="Airplane Ticket", fields=["SUM(total_amount) AS total_revenue"], filters={"docstatus": 1})
+	data = frappe.get_all(
+		doctype="Airplane Ticket", fields=["SUM(total_amount) AS total_revenue"], filters={"docstatus": 1}
+	)
 	# Extract the total_revenue from the list of dictionaries
-	total_revenue = data[0]['total_revenue'] if data else 0
+	total_revenue = data[0]["total_revenue"] if data else 0
 	# Format the summary
 	summary = [{"label": "Total Revenue", "value": total_revenue, "indicator": "Green"}]
 	# print(summary)
 	return summary
-
-
-
-
-
 
 
 # def get_columns() -> list[dict]:
@@ -106,4 +92,3 @@ def get_report_summary():
 # 		["Row 1", 1],
 # 		["Row 2", 2],
 # 	]
-

@@ -1,0 +1,16 @@
+{% block title %}Shop List{% endblock %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Shop List</title>
+    <link rel="stylesheet" href="/assets/airplane_mode/css/picnic.css">
+</head>
+<body>
+    <h1>Shops</h1>
+    <ul>
+        {% for shop in shops %}
+        <li><a href="/shop/{{ shop.name }}">{{ shop.shop_name }}</a></li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

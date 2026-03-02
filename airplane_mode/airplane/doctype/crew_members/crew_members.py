@@ -13,29 +13,28 @@ class CrewMembers(Document):
 			self.full_name = self.first_name
 
 	def onload(self):
+		self.calculate_total_flight_time()
+
+	CREW_ROLES = [
+		"captain",
+		"first_officer",
+		"purser",
+		"flight_attendant",
+		"medical_personnel",
+		"air_marshal",
+	]
+
+	@frappe.whitelist()
+	def calculate_total_flight_time(self):
 		data = frappe.get_all(
-			"Airplane Flight", 
-			filters={'status': 'Completed'}, 
-			fields=[
-				'duration', 
-				'captain', 
-				'first_officer', 
-				'purser', 
-				'flight_attendant', 
-				'medical_personnel', 
-				'maintenance_engineer', 
-				'dispatcher', 
-				'air_marshal', 
-				'ground_handling_staff_source', 
-				'ground_handling_staff_destination'
-			]
+			"Airplane Flight", filters={"status": "Completed"}, fields=["duration"] + self.CREW_ROLES
 		)
 
 		total_seconds = 0
 		for flight in data:
 			if self.name in flight.values():
-				total_seconds += flight['duration']
-		
+				total_seconds += flight["duration"]
+
 		self.air_time = self.format_flight_duration(total_seconds)
 
 	def format_flight_duration(self, total_seconds):
