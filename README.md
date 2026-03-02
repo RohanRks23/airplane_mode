@@ -1,7 +1,7 @@
 # ✈ airplane_mode
 **airplane_mode** is a versatile airline management framework built on the [Frappe](https://frappeframework.com) platform, enabling developers to build scalable and maintainable air travel applications.
 It enables structured management of key aviation entities, including:
-- Airlines, Airports, Aircraft, Flights, Crew, Passenger
+- Airlines, Airports, Aircraft, Flights, Crew, Passenger, Airport Shop Management, Tenant Management, Contract Management, Rent & Interest Management, Reminders, Reports
 
 ---
 
